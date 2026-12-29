@@ -134,28 +134,8 @@
     </div>
     
     <!-- COMBO BOX TRIGGER FOR GROUP FILTER -->
-    <div id="categoryPills" class="mb-2">
+    <div id="categoryPills" class="mb-3">
       <!-- Injected by JavaScript -->
-    </div>
-
-    <!-- FILTER & SORT BAR -->
-    <div class="bg-white rounded-3 shadow-sm border p-2 mb-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
-      <div class="form-check form-switch m-0 ms-1">
-        <input class="form-check-input" type="checkbox" id="hideZeroStockToggle" onchange="executeSearch()">
-        <label class="form-check-label small fw-semibold" for="hideZeroStockToggle">
-          <i class="bi bi-funnel me-1 text-primary"></i>Hide Zero Stock
-        </label>
-      </div>
-      <div class="d-flex align-items-center gap-2">
-        <select id="priceSortSelect" class="form-select form-select-sm" style="width: auto;" onchange="executeSearch()">
-          <option value="default">Sort: Default</option>
-          <option value="price_asc">Price: Low to High</option>
-          <option value="price_desc">Price: High to Low</option>
-        </select>
-        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="clearAllFilters()">
-          <i class="bi bi-x-circle me-1"></i>Clear
-        </button>
-      </div>
     </div>
     
     <div id="productList"></div>
@@ -202,26 +182,14 @@
 
   <!-- CART MODAL -->
   <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content border-0 shadow">
         <div class="modal-header border-bottom-0 pb-0">
           <h6 class="modal-title fw-bold"><i class="bi bi-cart-check me-2"></i>Cart Summary</h6>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body">
-          <div id="modalCartItems" class="mb-3" style="max-height: 360px; overflow-y: auto;"></div>
-
-          <!-- ORDER-LEVEL REMARKS SECTION (MAX 4 LINES) -->
-          <div class="mb-3">
-            <div class="d-flex justify-content-between align-items-center mb-2">
-              <span class="small fw-bold text-secondary">Order Remarks (Optional)</span>
-              <button type="button" id="addFirstRemarkBtn" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="addRemarkLine()">
-                <i class="bi bi-plus-lg me-1"></i>Add Remark
-              </button>
-            </div>
-            <div id="remarksContainer" class="d-flex flex-column gap-2"></div>
-          </div>
-
+          <div id="modalCartItems" class="mb-3" style="max-height: 250px; overflow-y: auto;"></div>
           <div class="bg-light p-3 rounded-3 mb-3">
             <div class="d-flex justify-content-between small text-muted mb-1"><span>Total Items:</span><span id="summaryTotalItems" class="fw-bold text-dark">0</span></div>
             <div class="d-flex justify-content-between small text-muted mb-1"><span>Total Quantity:</span><span id="summaryTotalQty" class="fw-bold text-dark">0</span></div>
@@ -230,8 +198,8 @@
           </div>
         </div>
         <div class="modal-footer border-top-0 pt-0">
-          <button type="button" class="btn btn-light w-50" data-bs-dismiss="modal">Close</button>
-          <button type="button" id="placeOrderBtn" class="btn btn-primary w-50" onclick="submitOrder()">Place Order</button>
+          <button type="button" class="btn btn-light w-48" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="placeOrderBtn" class="btn btn-primary w-48" onclick="submitOrder()">Place Order</button>
         </div>
       </div>
     </div>
@@ -255,22 +223,16 @@
   
   <script>
     // ==========================================
-    // DEMO SCRIPT_URL & JSON URL KEPT UNCHANGED
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUY_CkanMonCc4WgoRLmQeBkJyhmRv8_1SX6hxuX2Oodn6IyA4sKQedCSnCl4SaeLi/exec";
-    const PRODUCTS_JSON_BASE_URL = "https://raw.githubusercontent.com/chetanpcipl01/PCIPL/main/productsHTWnew.json";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz-1AquDoaS8xUOwoNvlu9erh1IscxkEcRtvCsBSyUriyXmOwYcDlodQHnVDLr7lqby/exec";
     // ==========================================
     
     const COMPANY_NAME = "Hitech_World";
     let currentCustomer = { name: "", mobile: "" };
-    let cart = {}; // { [key]: { name, mrp, qty, remarks: [] } }
+    let cart = {};
     let allProducts = [];
     let activeCategory = 'All';
     let cartModalObj = null;
     let successModalObj = null;
-
-    // 4-LINE DYNAMIC ORDER REMARK STATE
-    const MAX_REMARKS = 4;
-    let remarkLines = [];
 
     // LAZY LOAD VARIABLES
     let filteredData = [];
@@ -378,7 +340,7 @@
       if (loaderPill) loaderPill.style.display = 'block'; 
       
       try {
-        const jsonUrl = `${PRODUCTS_JSON_BASE_URL}?v=${new Date().getTime()}`;
+        const jsonUrl = `https://raw.githubusercontent.com/chetanpcipl01/PCIPL/main/productsHTW.json?v=${new Date().getTime()}`;
         
         const response = await fetch(jsonUrl);
         if (!response.ok) throw new Error("JSON fetch failed");
@@ -420,7 +382,7 @@
     function startLiveStockSync() {
       setInterval(async () => {
         try {
-          const jsonUrl = `${PRODUCTS_JSON_BASE_URL}?v=${new Date().getTime()}`;
+          const jsonUrl = `https://raw.githubusercontent.com/chetanpcipl01/PCIPL/main/productsHTW.json?v=${new Date().getTime()}`;
           const response = await fetch(jsonUrl);
           if (!response.ok) return;
           
@@ -450,9 +412,9 @@
                   qtyInputEl.disabled = true;
                   
                   if(cart[key]) {
-                    qtyInputEl.value = '';
-                    delete cart[key];
-                    updateCartUI();
+                      qtyInputEl.value = '';
+                      delete cart[key];
+                      updateCartUI();
                   }
                 } else {
                   stockTextEl.className = 'text-success mt-1 fw-bold';
@@ -547,27 +509,9 @@
       executeSearch();
     }
 
-    function clearAllFilters() {
-      document.getElementById('searchInput').value = '';
-      document.getElementById('hideZeroStockToggle').checked = false;
-      document.getElementById('priceSortSelect').value = 'default';
-      activeCategory = 'All';
-
-      document.querySelectorAll('.group-grid-btn').forEach(btn => btn.classList.remove('active-group'));
-      const allBtn = document.getElementById('btn-group-All');
-      if (allBtn) allBtn.classList.add('active-group');
-
-      const triggerText = document.getElementById('groupFilterTriggerText');
-      if (triggerText) triggerText.innerText = `ALL (${allProducts.length})`;
-
-      executeSearch();
-    }
-
     function executeSearch() {
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
       const searchTerms = q.split(/\s+/).filter(term => term.length > 0);
-      const hideZeroStock = document.getElementById('hideZeroStockToggle')?.checked || false;
-      const sortMode = document.getElementById('priceSortSelect')?.value || 'default';
 
       filteredData = allProducts.filter(p => {
         const matchesQuery = searchTerms.length === 0 || searchTerms.every(term => 
@@ -575,28 +519,8 @@
           (p.code && p.code.toLowerCase().includes(term))
         );
         const matchesCat = activeCategory === 'All' || (p.group && p.group.toUpperCase() === activeCategory.toUpperCase());
-        const stockNum = parseFloat(p.stock) || 0;
-        const matchesStock = !hideZeroStock || stockNum > 0;
-        return matchesQuery && matchesCat && matchesStock;
+        return matchesQuery && matchesCat;
       });
-
-      if (sortMode === 'price_asc') {
-        filteredData.sort((a, b) => (parseFloat(a.mrp) || 0) - (parseFloat(b.mrp) || 0));
-      } else if (sortMode === 'price_desc') {
-        filteredData.sort((a, b) => (parseFloat(b.mrp) || 0) - (parseFloat(a.mrp) || 0));
-      } else {
-        filteredData.sort((a, b) => {
-          const groupA = (a.group || '').toUpperCase();
-          const groupB = (b.group || '').toUpperCase();
-          if (groupA < groupB) return -1;
-          if (groupA > groupB) return 1;
-          const nameA = (a.name || '').toUpperCase();
-          const nameB = (b.name || '').toUpperCase();
-          if (nameA < nameB) return -1;
-          if (nameA > nameB) return 1;
-          return 0;
-        });
-      }
       
       document.getElementById('productList').innerHTML = '';
       displayedCount = 0;
@@ -659,8 +583,7 @@
     function updateCart(id, name, mrp, val) {
       const qty = parseInt(val);
       if (qty > 0) {
-        const existingRemarks = cart[id] && Array.isArray(cart[id].remarks) ? cart[id].remarks : [];
-        cart[id] = { name: name, mrp: parseFloat(mrp), qty: qty, remarks: existingRemarks };
+        cart[id] = { name: name, mrp: parseFloat(mrp), qty: qty };
       } else {
         delete cart[id];
       }
@@ -683,66 +606,6 @@
       cartBar.style.display = 'flex';
     }
 
-    // ==========================================
-    // ITEM-WISE 4-LINE DYNAMIC REMARK LOGIC
-    // ==========================================
-    function ensureItemRemarks(id) {
-      if (!cart[id]) return [];
-      if (!Array.isArray(cart[id].remarks)) cart[id].remarks = [];
-      return cart[id].remarks;
-    }
-
-    function addItemRemarkLine(id) {
-      const lines = ensureItemRemarks(id);
-      if (lines.length < MAX_REMARKS) {
-        lines.push('');
-        renderCartModalContent();
-      }
-    }
-
-    function removeItemRemarkLine(id, idx) {
-      const lines = ensureItemRemarks(id);
-      lines.splice(idx, 1);
-      renderCartModalContent();
-    }
-
-    function updateItemRemarkValue(id, idx, val) {
-      const lines = ensureItemRemarks(id);
-      lines[idx] = val;
-    }
-
-    function renderItemRemarksHtml(id) {
-      const lines = ensureItemRemarks(id);
-      const encodedId = encodeURIComponent(id);
-
-      let linesHtml = '';
-      lines.forEach((val, idx) => {
-        const isLast = idx === lines.length - 1;
-        const canAddMore = isLast && lines.length < MAX_REMARKS;
-        linesHtml += `
-          <div class="input-group input-group-sm mt-1">
-            <input type="text" class="form-control" placeholder="Item remark line ${idx + 1}..."
-              value="${escapeHtml(val)}" oninput="updateItemRemarkValue(decodeURIComponent('${encodedId}'), ${idx}, this.value)">
-            ${canAddMore ? `
-              <button type="button" class="btn btn-outline-primary" onclick="addItemRemarkLine(decodeURIComponent('${encodedId}'))" title="Add next item remark line">
-                <i class="bi bi-plus-lg"></i>
-              </button>` : ''}
-            <button type="button" class="btn btn-outline-danger" onclick="removeItemRemarkLine(decodeURIComponent('${encodedId}'), ${idx})" title="Remove remark line">
-              <i class="bi bi-x-lg"></i>
-            </button>
-          </div>`;
-      });
-
-      return `
-        <div class="mt-2">
-          ${lines.length === 0 ? `
-            <button type="button" class="btn btn-sm btn-link text-decoration-none p-0 small" onclick="addItemRemarkLine(decodeURIComponent('${encodedId}'))">
-              <i class="bi bi-plus-circle me-1"></i>Add Item Remark
-            </button>` : ''}
-          <div class="d-flex flex-column gap-1">${linesHtml}</div>
-        </div>`;
-    }
-
     function renderCartModalContent() {
       const container = document.getElementById('modalCartItems');
       let html = '', totalAmt = 0, totalQty = 0;
@@ -751,21 +614,17 @@
         const itemTotal = item.qty * item.mrp;
         totalAmt += itemTotal;
         totalQty += item.qty;
-        const encodedId = encodeURIComponent(id);
         html += `
-          <div class="mb-2 pb-2 border-bottom">
-            <div class="d-flex justify-content-between align-items-center">
-              <div>
-                <div class="fw-bold small">${escapeHtml(item.name)}</div>
-                <div class="text-muted extra-small">₹${item.mrp} × ${item.qty} = <span class="text-success fw-bold">₹${itemTotal.toFixed(2)}</span></div>
-              </div>
-              <div class="d-flex align-items-center gap-1">
-                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty(decodeURIComponent('${encodedId}'), -1)">-</button>
-                <span class="px-2 small fw-bold">${item.qty}</span>
-                <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty(decodeURIComponent('${encodedId}'), 1)">+</button>
-              </div>
+          <div class="d-flex justify-content-between align-items-center mb-2 pb-2 border-bottom">
+            <div>
+              <div class="fw-bold small">${escapeHtml(item.name)}</div>
+              <div class="text-muted extra-small">₹${item.mrp} × ${item.qty} = <span class="text-success fw-bold">₹${itemTotal.toFixed(2)}</span></div>
             </div>
-            ${renderItemRemarksHtml(id)}
+            <div class="d-flex align-items-center gap-1">
+              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty('${id}', -1)">-</button>
+              <span class="px-2 small fw-bold">${item.qty}</span>
+              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty('${id}', 1)">+</button>
+            </div>
           </div>`;
       });
       container.innerHTML = html;
@@ -774,51 +633,8 @@
       document.getElementById('summaryTotalAmount').innerText = `₹${totalAmt.toFixed(2)}`;
     }
 
-    // ==========================================
-    // ORDER-LEVEL 4-LINE DYNAMIC REMARK LOGIC
-    // ==========================================
-    function renderRemarks() {
-      const container = document.getElementById('remarksContainer');
-      const addFirstBtn = document.getElementById('addFirstRemarkBtn');
-      if (!container || !addFirstBtn) return;
-
-      addFirstBtn.style.display = remarkLines.length === 0 ? 'inline-block' : 'none';
-
-      let html = '';
-      remarkLines.forEach((val, idx) => {
-        const isLast = idx === remarkLines.length - 1;
-        const canAddMore = isLast && remarkLines.length < MAX_REMARKS;
-        html += `
-          <div class="input-group input-group-sm">
-            <input type="text" class="form-control" placeholder="Order remark line ${idx + 1}..."
-              value="${escapeHtml(val)}" oninput="remarkLines[${idx}] = this.value">
-            ${canAddMore ? `
-              <button type="button" class="btn btn-outline-primary" onclick="addRemarkLine()" title="Add next remark line">
-                <i class="bi bi-plus-lg"></i>
-              </button>` : ''}
-            <button type="button" class="btn btn-outline-danger" onclick="removeRemarkLine(${idx})" title="Remove line">
-              <i class="bi bi-x-lg"></i>
-            </button>
-          </div>`;
-      });
-      container.innerHTML = html;
-    }
-
-    function addRemarkLine() {
-      if (remarkLines.length < MAX_REMARKS) {
-        remarkLines.push('');
-        renderRemarks();
-      }
-    }
-
-    function removeRemarkLine(idx) {
-      remarkLines.splice(idx, 1);
-      renderRemarks();
-    }
-
     function openCartModal() {
       renderCartModalContent();
-      renderRemarks();
       cartModalObj.show();
     }
 
@@ -841,17 +657,9 @@
       btn.disabled = true;
       btn.innerText = "Saving...";
       const payload = {
-        cart: Object.values(cart).map(item => ({
-          name: item.name,
-          mrp: item.mrp,
-          qty: item.qty,
-          remarks: Array.isArray(item.remarks)
-            ? item.remarks.map(r => String(r || '').trim()).filter(r => r !== '').slice(0, MAX_REMARKS)
-            : []
-        })),
+        cart: Object.values(cart),
         customerName: currentCustomer.name,
-        mobile: currentCustomer.mobile,
-        remarks: remarkLines.map(r => r.trim()).filter(r => r !== '')
+        mobile: currentCustomer.mobile
       };
       try {
         const res = await apiCall('saveOrderData', {}, 'POST', payload);
@@ -860,8 +668,6 @@
         if(res && res.success) {
           cartModalObj.hide();
           cart = {};
-          remarkLines = [];
-          renderRemarks();
           updateCartUI();
           executeSearch(); 
           setTimeout(() => { showCustomAlert(COMPANY_NAME, `Order #${res.vchno || ''} placed successfully!`, true); }, 300);
@@ -895,8 +701,6 @@
     function handleLogout() {
       cart = {};
       allProducts = [];
-      remarkLines = [];
-      renderRemarks();
       updateCartUI();
       document.getElementById('mobileInput').value = '';
       
@@ -908,12 +712,7 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
   </script>
 </body>
