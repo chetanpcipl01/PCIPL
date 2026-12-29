@@ -190,6 +190,18 @@
         </div>
         <div class="modal-body">
           <div id="modalCartItems" class="mb-3" style="max-height: 250px; overflow-y: auto;"></div>
+
+          <!-- REMARKS SECTION (MAX 4 LINES) -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="small fw-bold text-secondary">Remarks (Optional)</span>
+              <button type="button" id="addFirstRemarkBtn" class="btn btn-sm btn-outline-primary py-0 px-2" onclick="addRemarkLine()">
+                <i class="bi bi-plus-lg me-1"></i>Add Remark
+              </button>
+            </div>
+            <div id="remarksContainer" class="d-flex flex-column gap-2"></div>
+          </div>
+
           <div class="bg-light p-3 rounded-3 mb-3">
             <div class="d-flex justify-content-between small text-muted mb-1"><span>Total Items:</span><span id="summaryTotalItems" class="fw-bold text-dark">0</span></div>
             <div class="d-flex justify-content-between small text-muted mb-1"><span>Total Quantity:</span><span id="summaryTotalQty" class="fw-bold text-dark">0</span></div>
@@ -198,8 +210,8 @@
           </div>
         </div>
         <div class="modal-footer border-top-0 pt-0">
-          <button type="button" class="btn btn-light w-48" data-bs-dismiss="modal">Close</button>
-          <button type="button" id="placeOrderBtn" class="btn btn-primary w-48" onclick="submitOrder()">Place Order</button>
+          <button type="button" class="btn btn-light w-50" data-bs-dismiss="modal">Close</button>
+          <button type="button" id="placeOrderBtn" class="btn btn-primary w-50" onclick="submitOrder()">Place Order</button>
         </div>
       </div>
     </div>
@@ -223,7 +235,7 @@
   
   <script>
     // ==========================================
-    // DEMO SCRIPT_URL KEPT UNCHANGED
+    // DEMO SCRIPT_URL & JSON URL KEPT UNCHANGED
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzUY_CkanMonCc4WgoRLmQeBkJyhmRv8_1SX6hxuX2Oodn6IyA4sKQedCSnCl4SaeLi/exec";
     const PRODUCTS_JSON_BASE_URL = "https://raw.githubusercontent.com/chetanpcipl01/PCIPL/main/productsHTWnew.json";
     // ==========================================
@@ -235,6 +247,10 @@
     let activeCategory = 'All';
     let cartModalObj = null;
     let successModalObj = null;
+
+    // 4-LINE DYNAMIC REMARK STATE
+    const MAX_REMARKS = 4;
+    let remarkLines = [];
 
     // LAZY LOAD VARIABLES
     let filteredData = [];
@@ -623,9 +639,9 @@
               <div class="text-muted extra-small">₹${item.mrp} × ${item.qty} = <span class="text-success fw-bold">₹${itemTotal.toFixed(2)}</span></div>
             </div>
             <div class="d-flex align-items-center gap-1">
-              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty('${id}', -1)">-</button>
+              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty('${escapeHtml(id)}', -1)">-</button>
               <span class="px-2 small fw-bold">${item.qty}</span>
-              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty('${id}', 1)">+</button>
+              <button class="btn btn-sm btn-outline-secondary py-0 px-2" onclick="adjustModalQty('${escapeHtml(id)}', 1)">+</button>
             </div>
           </div>`;
       });
@@ -635,8 +651,51 @@
       document.getElementById('summaryTotalAmount').innerText = `₹${totalAmt.toFixed(2)}`;
     }
 
+    // ==========================================
+    // 4-LINE DYNAMIC REMARK LOGIC
+    // ==========================================
+    function renderRemarks() {
+      const container = document.getElementById('remarksContainer');
+      const addFirstBtn = document.getElementById('addFirstRemarkBtn');
+      if (!container || !addFirstBtn) return;
+
+      addFirstBtn.style.display = remarkLines.length === 0 ? 'inline-block' : 'none';
+
+      let html = '';
+      remarkLines.forEach((val, idx) => {
+        const isLast = idx === remarkLines.length - 1;
+        const canAddMore = isLast && remarkLines.length < MAX_REMARKS;
+        html += `
+          <div class="input-group input-group-sm">
+            <input type="text" class="form-control" placeholder="Remark line ${idx + 1}..."
+              value="${escapeHtml(val)}" oninput="remarkLines[${idx}] = this.value">
+            ${canAddMore ? `
+              <button type="button" class="btn btn-outline-primary" onclick="addRemarkLine()" title="Add next remark line">
+                <i class="bi bi-plus-lg"></i>
+              </button>` : ''}
+            <button type="button" class="btn btn-outline-danger" onclick="removeRemarkLine(${idx})" title="Remove line">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>`;
+      });
+      container.innerHTML = html;
+    }
+
+    function addRemarkLine() {
+      if (remarkLines.length < MAX_REMARKS) {
+        remarkLines.push('');
+        renderRemarks();
+      }
+    }
+
+    function removeRemarkLine(idx) {
+      remarkLines.splice(idx, 1);
+      renderRemarks();
+    }
+
     function openCartModal() {
       renderCartModalContent();
+      renderRemarks();
       cartModalObj.show();
     }
 
@@ -661,7 +720,8 @@
       const payload = {
         cart: Object.values(cart),
         customerName: currentCustomer.name,
-        mobile: currentCustomer.mobile
+        mobile: currentCustomer.mobile,
+        remarks: remarkLines.map(r => r.trim()).filter(r => r !== '')
       };
       try {
         const res = await apiCall('saveOrderData', {}, 'POST', payload);
@@ -670,6 +730,8 @@
         if(res && res.success) {
           cartModalObj.hide();
           cart = {};
+          remarkLines = [];
+          renderRemarks();
           updateCartUI();
           executeSearch(); 
           setTimeout(() => { showCustomAlert(COMPANY_NAME, `Order #${res.vchno || ''} placed successfully!`, true); }, 300);
@@ -703,6 +765,8 @@
     function handleLogout() {
       cart = {};
       allProducts = [];
+      remarkLines = [];
+      renderRemarks();
       updateCartUI();
       document.getElementById('mobileInput').value = '';
       
@@ -714,7 +778,12 @@
     }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      return String(str || '')
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
     }
   </script>
 </body>
