@@ -80,11 +80,22 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       color: var(--text-main);
       min-height: 100vh;
       background: radial-gradient(circle at center, #fdf6e3 0%, #f5e6c4 65%, #ead2a0 100%);
       overflow-x: hidden;
+    }
+
+    /* BACKGROUND SCROLL LOCK WHEN MODAL/DRAWER IS OPEN */
+    html.no-scroll,
+    body.no-scroll {
+      overflow: hidden !important;
+      overscroll-behavior: none;
     }
 
     /* 3D KHATUSHYAM & GANESHA WEDDING CARD BACKGROUND */
@@ -206,22 +217,26 @@
     /* DASHBOARD */
     #dashboardView { display: none; padding-bottom: 92px; }
 
-    .topbar {
-      background: rgba(255, 251, 240, 0.88);
+    /* STICKY HEADER (TOPBAR + SEARCH BAR TOGETHER) */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 251, 240, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      padding: 11px 16px;
       border-top: 3.5px solid var(--saffron);
       border-bottom: 1.5px solid var(--glass-border);
+      box-shadow: 0 4px 16px rgba(127, 29, 29, 0.08);
+    }
+
+    .topbar {
+      padding: 10px 16px 8px 16px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(127, 29, 29, 0.08);
     }
     .cust-info h3 { font-size: 16px; color: var(--maroon); line-height: 1.25; }
     .cust-info span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
@@ -247,29 +262,29 @@
       cursor: pointer;
     }
 
-    /* CONTAINER & SEARCH BAR */
-    .container { max-width: 1280px; margin: 0 auto; padding: 14px; }
-    .search-pill-wrap {
-      display: flex;
-      gap: 10px;
-      align-items: center;
-      margin-bottom: 12px;
+    /* STICKY SEARCH BAR WITH CLEAR BUTTON */
+    .search-sticky-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 4px 14px 10px 14px;
     }
     .search-pill {
-      flex: 1;
       display: flex;
       align-items: center;
-      background: rgba(255, 252, 245, 0.88);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.92);
       border: 1.5px solid var(--glass-border);
       border-radius: 999px;
-      padding: 3px 16px;
-      box-shadow: 0 6px 18px rgba(127, 29, 29, 0.08);
+      padding: 2px 10px 2px 16px;
+      box-shadow: 0 4px 12px rgba(127, 29, 29, 0.06);
+    }
+    .search-pill:focus-within {
+      border-color: var(--saffron);
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.12);
     }
     .search-pill input {
       width: 100%;
-      padding: 10px 6px;
+      padding: 9px 4px;
       border: none;
       background: transparent;
       color: var(--text-main);
@@ -277,6 +292,34 @@
       outline: none;
     }
     .search-pill input::placeholder { color: #9a6b49; }
+
+    .search-clear-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(127, 29, 29, 0.12);
+      color: var(--maroon);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+    .search-clear-btn:hover {
+      background: rgba(220, 38, 38, 0.2);
+      color: var(--red-text);
+    }
+    .search-clear-btn.show {
+      display: inline-flex;
+    }
+
+    /* CONTAINER */
+    .container { max-width: 1280px; margin: 0 auto; padding: 12px 14px 14px 14px; }
 
     .result-bar {
       display: flex;
@@ -436,6 +479,41 @@
     }
     .fab-badge.show { display: inline-block; }
 
+    /* FLOATING SCROLL TO TOP BUTTON */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 18px;
+      z-index: 150;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      background: rgba(255, 251, 240, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--maroon);
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 22px rgba(127, 29, 29, 0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(14px);
+      transition: opacity 0.22s ease, transform 0.22s ease, visibility 0.22s ease;
+    }
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .scroll-top-btn:active {
+      transform: scale(0.92);
+    }
+
     /* SLIDE-OVER SIDEBAR */
     .drawer-backdrop {
       display: none;
@@ -489,6 +567,7 @@
     .drawer-body {
       flex: 1;
       overflow-y: auto;
+      overscroll-behavior: contain;
       padding: 18px 20px;
       display: flex;
       flex-direction: column;
@@ -562,6 +641,7 @@
       align-items: center;
       justify-content: center;
       padding: 12px;
+      overscroll-behavior: contain;
     }
     .modal-overlay.open { display: flex; }
     .modal-box {
@@ -572,6 +652,8 @@
       max-width: 540px;
       max-height: 92vh;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
       border-radius: 20px;
       position: relative;
       box-shadow: 0 24px 50px rgba(59, 25, 13, 0.3);
@@ -642,6 +724,7 @@
       background: rgba(20, 10, 5, 0.94);
       z-index: 300;
       flex-direction: column;
+      overscroll-behavior: contain;
     }
     #zoomOverlay.open { display: flex; }
     .zoom-toolbar {
@@ -665,6 +748,7 @@
     .zoom-stage {
       flex: 1;
       overflow: auto;
+      overscroll-behavior: contain;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -688,10 +772,11 @@
     }
 
     @media (max-width: 560px) {
-      .topbar { padding: 10px 12px; }
+      .topbar { padding: 8px 12px 6px 12px; }
       .cust-info { max-width: 52%; }
       .cust-info h3 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
       .balance-val { font-size: 14px; }
+      .search-sticky-wrap { padding: 2px 10px 8px 10px; }
       .container { padding: 10px; }
 
       .items-grid {
@@ -736,27 +821,31 @@
 
   <!-- DASHBOARD VIEW -->
   <div id="dashboardView">
-    <div class="topbar">
-      <div class="cust-info">
-        <h3 id="custName">-</h3>
-        <span id="custMobile">-</span>
-      </div>
-      <div class="topbar-right">
-        <div class="balance-box">
-          <span class="balance-label" data-i18n="balance">Balance</span>
-          <span class="balance-val" id="custBalance">₹0</span>
+    <!-- STICKY HEADER: TOPBAR + SEARCH BAR -->
+    <div class="sticky-header">
+      <div class="topbar">
+        <div class="cust-info">
+          <h3 id="custName">-</h3>
+          <span id="custMobile">-</span>
         </div>
-        <button class="btn-logout" onclick="logout()" data-i18n="logout">Logout</button>
+        <div class="topbar-right">
+          <div class="balance-box">
+            <span class="balance-label" data-i18n="balance">Balance</span>
+            <span class="balance-val" id="custBalance">₹0</span>
+          </div>
+          <button class="btn-logout" onclick="logout()" data-i18n="logout">Logout</button>
+        </div>
+      </div>
+
+      <div class="search-sticky-wrap">
+        <div class="search-pill">
+          <input type="text" id="searchInput" placeholder="Search Item, Code, Note..." oninput="onSearchInput()" />
+          <button type="button" id="clearSearchBtn" class="search-clear-btn" onclick="clearSearch()" aria-label="Clear search">&times;</button>
+        </div>
       </div>
     </div>
 
     <div class="container">
-      <div class="search-pill-wrap">
-        <div class="search-pill">
-          <input type="text" id="searchInput" placeholder="Search Item, Code, Note..." oninput="applyFilters()" />
-        </div>
-      </div>
-
       <div class="result-bar">
         <span id="itemCountText">Showing 0 items</span>
         <span id="activeLangBadge">EN</span>
@@ -764,6 +853,11 @@
 
       <div class="items-grid" id="itemsGrid"></div>
     </div>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTop()" title="Go to top" aria-label="Go to top">
+      &#8593;
+    </button>
 
     <!-- FLOATING FILTER & FONT BUTTON -->
     <button class="fab-filter" onclick="openDrawer()">
@@ -855,7 +949,7 @@
 
   <!-- ITEM DETAIL MODAL -->
   <div class="modal-overlay" id="detailModal" onclick="closeModalOnBackdrop(event)">
-    <div class="modal-box">
+    <div class="modal-box" id="detailModalBox">
       <button class="modal-close" onclick="closeDetailModal()">&times;</button>
       <div class="modal-img-wrap" id="modalImgWrap" onclick="openZoom()">
         <span class="no-img">No Image Available</span>
@@ -905,12 +999,7 @@
   </div>
 
   <script>
-    // ==========================================
-    // YAHAN APNA GOOGLE APPS SCRIPT WEB APP URL PASTE KAREIN
-    // ==========================================
-   // const SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzHnbfsX12us1A3DyeDrioNF5LVmtgthAgHLIiki0ziE2GUXNIgazVz4kfSrO1ZfVmT/exec";
-    // ==========================================
 
     const STORAGE_KEY = 'bhawani_card_mobile';
     const LANG_KEY = 'bhawani_card_lang';
@@ -1156,6 +1245,51 @@
       try { localStorage.setItem(FONT_KEY, fontVal); } catch (e) {}
     }
 
+    // LOCK/UNLOCK BACKGROUND PAGE SCROLL
+    function syncBodyScrollLock() {
+      const anyOpen =
+        document.getElementById('filterDrawer').classList.contains('open') ||
+        document.getElementById('detailModal').classList.contains('open') ||
+        document.getElementById('zoomOverlay').classList.contains('open');
+
+      document.documentElement.classList.toggle('no-scroll', anyOpen);
+      document.body.classList.toggle('no-scroll', anyOpen);
+    }
+
+    // SEARCH INPUT & CLEAR BUTTON
+    function toggleClearBtn() {
+      const val = document.getElementById('searchInput').value;
+      document.getElementById('clearSearchBtn').classList.toggle('show', val.length > 0);
+    }
+
+    function onSearchInput() {
+      toggleClearBtn();
+      applyFilters();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      toggleClearBtn();
+      applyFilters();
+      input.focus();
+    }
+
+    // SCROLL TO TOP VISIBILITY & ACTION
+    window.addEventListener('scroll', function() {
+      const btn = document.getElementById('scrollTopBtn');
+      if (!btn) return;
+      if (window.scrollY > 240) {
+        btn.classList.add('show');
+      } else {
+        btn.classList.remove('show');
+      }
+    }, { passive: true });
+
+    function scrollToTop() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     window.addEventListener('DOMContentLoaded', function() {
       try {
         const savedLang = localStorage.getItem(LANG_KEY);
@@ -1187,11 +1321,13 @@
     function openDrawer() {
       document.getElementById('drawerBackdrop').classList.add('open');
       document.getElementById('filterDrawer').classList.add('open');
+      syncBodyScrollLock();
     }
 
     function closeDrawer() {
       document.getElementById('drawerBackdrop').classList.remove('open');
       document.getElementById('filterDrawer').classList.remove('open');
+      syncBodyScrollLock();
     }
 
     function getPrimaryImgUrl(fileId, size) {
@@ -1294,14 +1430,18 @@
       currentCustomer = null;
       allItems = [];
       lastFilteredItems = [];
+      closeZoom();
+      closeDetailModal();
       closeDrawer();
       document.getElementById('mobileInput').value = '';
       document.getElementById('dashboardView').style.display = 'none';
       document.getElementById('loginView').style.display = 'flex';
+      window.scrollTo(0, 0);
     }
 
     function resetFilters() {
       document.getElementById('searchInput').value = '';
+      toggleClearBtn();
       document.getElementById('mcFilter').value = 'ALL';
       document.getElementById('stockFilter').value = 'ALL';
       document.getElementById('minPrice').value = '';
@@ -1463,11 +1603,17 @@
       `).join('');
 
       document.getElementById('mSyncTime').textContent = item.syncTime ? `${t('lastSynced')}: ${item.syncTime}` : '';
+
+      const modalBox = document.getElementById('detailModalBox');
+      if (modalBox) modalBox.scrollTop = 0;
+
       document.getElementById('detailModal').classList.add('open');
+      syncBodyScrollLock();
     }
 
     function closeDetailModal() {
       document.getElementById('detailModal').classList.remove('open');
+      syncBodyScrollLock();
     }
 
     function closeModalOnBackdrop(e) {
@@ -1488,6 +1634,7 @@
       img.src = getPrimaryImgUrl(activeZoomImageId, 1600);
       img.style.transform = 'scale(1)';
       document.getElementById('zoomOverlay').classList.add('open');
+      syncBodyScrollLock();
     }
 
     function changeZoom(delta) {
@@ -1502,6 +1649,7 @@
 
     function closeZoom() {
       document.getElementById('zoomOverlay').classList.remove('open');
+      syncBodyScrollLock();
     }
   </script>
 </body>
