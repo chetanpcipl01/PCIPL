@@ -1486,9 +1486,10 @@
       filtered = filtered.filter(item => {
         if (mcSel !== 'ALL' && item.displayMCs.length === 0) return false;
 
-        if (q) {
+       if (q) {
           const hay = (item.itemName + ' ' + item.code + ' ' + item.note).toLowerCase();
-          if (!hay.includes(q)) return false;
+          const terms = q.split(/\s+/).filter(Boolean);
+          if (!terms.every(term => hay.includes(term))) return false;
         }
 
         if (stockSel === 'IN_STOCK' && item.displayTotal <= 0) return false;
