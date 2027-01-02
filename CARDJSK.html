@@ -1,0 +1,1507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhawani Card - Stock Portal</title>
+
+  <!-- ========================================== -->
+  <!-- EXPIRY DATE CHECK -->
+  <!-- ========================================== -->
+  <script>
+    const expiryDate = new Date("2027-09-20T00:00:00");
+    const currentDate = new Date();
+
+    if (currentDate >= expiryDate) {
+      window.location.replace("https://chetanpcipl01.github.io/PCIPL/Expired.html");
+    }
+  </script>
+
+  <!-- ========================================== -->
+  <!-- INSPECT ELEMENT & RIGHT CLICK DISABLE SCRIPT -->
+  <!-- ========================================== -->
+  <script>
+    document.addEventListener('contextmenu', function(e) {
+      e.preventDefault();
+    });
+
+    document.onkeydown = function(e) {
+      if (e.key === 'F12' || e.keyCode === 123) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'i' || e.key === 'J' || e.key === 'j')) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && (e.key === 'U' || e.key === 'u')) {
+        e.preventDefault();
+        return false;
+      }
+      if (e.ctrlKey && e.shiftKey && (e.key === 'C' || e.key === 'c')) {
+        e.preventDefault();
+        return false;
+      }
+    };
+  </script>
+  <!-- ========================================== -->
+
+  <!-- Google Fonts for English + Hindi/Rajasthani/Gujarati/Marathi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Noto+Sans+Gujarati:wght@400;600;700&family=Poppins:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --app-font: 'Poppins', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif;
+      --saffron: #ea580c;
+      --saffron-deep: #c2410c;
+      --maroon: #7f1d1d;
+      --gold: #d97706;
+      --glass-light: rgba(255, 252, 243, 0.84);
+      --glass-strong: rgba(255, 251, 240, 0.94);
+      --glass-card-hover: rgba(255, 254, 248, 0.95);
+      --glass-border: rgba(217, 119, 6, 0.36);
+      --text-main: #3b190d;
+      --text-muted: #78350f;
+      --green-bg: rgba(22, 163, 74, 0.14);
+      --green-border: rgba(22, 163, 74, 0.35);
+      --green-text: #15803d;
+      --red-bg: rgba(220, 38, 38, 0.12);
+      --red-border: rgba(220, 38, 38, 0.32);
+      --red-text: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--app-font);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      color: var(--text-main);
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #fdf6e3 0%, #f5e6c4 65%, #ead2a0 100%);
+      overflow-x: hidden;
+    }
+
+    /* 3D KHATUSHYAM & GANESHA WEDDING CARD BACKGROUND */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: url('https://lh3.googleusercontent.com/d/1tPkmWZltLw38pmgj7lAWeQyO3iMmT21s=w1600');
+      background-size: contain;
+      background-position: center top;
+      background-repeat: no-repeat;
+    }
+
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: rgba(255, 250, 235, 0.10);
+    }
+
+    /* AUTO-LOGIN LOADER */
+    #autoLoginLoader {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .loader-box {
+      background: var(--glass-strong);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid var(--gold);
+      color: var(--maroon);
+      padding: 22px 32px;
+      border-radius: 18px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 14px 34px rgba(127, 29, 29, 0.18);
+    }
+
+    /* LOGIN SCREEN */
+    #loginView {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 18px 18px 10vh 18px;
+    }
+    .login-card {
+      background: rgba(255, 251, 242, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      width: 100%;
+      max-width: 370px;
+      padding: 26px 22px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(217, 119, 6, 0.45);
+      box-shadow: 0 16px 40px rgba(127, 29, 29, 0.16);
+      text-align: center;
+    }
+    .shyam-mantra {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.16), rgba(245, 158, 11, 0.22));
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      color: var(--maroon);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .login-card h2 {
+      font-size: 24px;
+      margin-bottom: 5px;
+      color: var(--maroon);
+    }
+    .login-card p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+    .login-card input {
+      width: 100%;
+      padding: 13px 16px;
+      font-size: 16px;
+      border: 1.5px solid rgba(217, 119, 6, 0.42);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-main);
+      transition: 0.2s;
+    }
+    .login-card input:focus {
+      border-color: var(--saffron);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.15);
+    }
+    .btn-primary {
+      width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #f97316, #d97706);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(234, 88, 12, 0.32);
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; }
+    .error-msg { color: var(--red-text); font-size: 13px; margin-top: 10px; min-height: 18px; font-weight: 600; }
+
+    /* DASHBOARD */
+    #dashboardView { display: none; padding-bottom: 92px; }
+
+    .topbar {
+      background: rgba(255, 251, 240, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 11px 16px;
+      border-top: 3.5px solid var(--saffron);
+      border-bottom: 1.5px solid var(--glass-border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 16px rgba(127, 29, 29, 0.08);
+    }
+    .cust-info h3 { font-size: 16px; color: var(--maroon); line-height: 1.25; }
+    .cust-info span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .topbar-right { display: flex; align-items: center; gap: 8px; }
+    .balance-box {
+      background: linear-gradient(135deg, rgba(254, 243, 199, 0.9), rgba(255, 237, 213, 0.9));
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      padding: 5px 12px;
+      border-radius: 12px;
+      text-align: right;
+    }
+    .balance-label { font-size: 10px; color: var(--text-muted); display: block; text-transform: uppercase; font-weight: 700; }
+    .balance-val { font-size: 15px; font-weight: 700; color: var(--maroon); }
+    .balance-val.neg { color: var(--red-text); }
+    .btn-logout {
+      padding: 8px 12px;
+      background: rgba(220, 38, 38, 0.12);
+      border: 1px solid rgba(220, 38, 38, 0.35);
+      color: var(--red-text);
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* CONTAINER & SEARCH BAR */
+    .container { max-width: 1280px; margin: 0 auto; padding: 14px; }
+    .search-pill-wrap {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .search-pill {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      background: rgba(255, 252, 245, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 999px;
+      padding: 3px 16px;
+      box-shadow: 0 6px 18px rgba(127, 29, 29, 0.08);
+    }
+    .search-pill input {
+      width: 100%;
+      padding: 10px 6px;
+      border: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 15px;
+      outline: none;
+    }
+    .search-pill input::placeholder { color: #9a6b49; }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--maroon);
+      background: rgba(255, 251, 242, 0.78);
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      margin-bottom: 12px;
+    }
+
+    /* ITEM GRID */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .item-card {
+      background: var(--glass-light);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1.5px solid var(--glass-border);
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 22px rgba(120, 53, 15, 0.1);
+    }
+    .item-card:hover {
+      background: var(--glass-card-hover);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(120, 53, 15, 0.16);
+    }
+    .item-card:active { transform: scale(0.98); }
+
+    .card-img-wrap {
+      width: 100%;
+      height: 170px;
+      background: rgba(255, 255, 255, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(217, 119, 6, 0.2);
+    }
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+    }
+    .no-img { font-size: 12px; color: #a16207; opacity: 0.7; }
+
+    .card-body {
+      padding: 11px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .item-title {
+      font-family: 'Poppins', sans-serif !important;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--maroon);
+      word-break: break-word;
+    }
+    .item-code { font-size: 11px; color: var(--text-muted); font-weight: 500; }
+    .price-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .sp-price { font-size: 16px; font-weight: 700; color: var(--saffron-deep); }
+    .mrp-price { font-size: 11px; color: #9a6b49; text-decoration: line-through; }
+
+    .total-stock-box {
+      background: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      padding: 5px 9px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      gap: 4px;
+    }
+    .total-stock-box.zero {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+    }
+
+    .mc-list { display: flex; flex-direction: column; gap: 4px; }
+    .mc-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid rgba(217, 119, 6, 0.2);
+      padding: 4px 8px;
+      border-radius: 8px;
+      gap: 6px;
+    }
+    .mc-name {
+      color: var(--text-muted);
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mc-qty { font-weight: 700; color: var(--text-main); flex-shrink: 0; }
+
+    .empty-state {
+      text-align: center;
+      padding: 44px 18px;
+      background: var(--glass-strong);
+      border: 1.5px solid var(--glass-border);
+      border-radius: 18px;
+      color: var(--text-muted);
+      grid-column: 1 / -1;
+      font-weight: 600;
+    }
+
+    /* FLOATING FILTER BUTTON (FAB) */
+    .fab-filter {
+      position: fixed;
+      bottom: 22px;
+      right: 18px;
+      z-index: 150;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 251, 235, 0.8);
+      background: linear-gradient(135deg, #f97316, #d97706);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(194, 65, 12, 0.42);
+      transition: transform 0.15s;
+    }
+    .fab-filter:active { transform: scale(0.95); }
+    .fab-badge {
+      background: #fffbeb;
+      color: var(--maroon);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      display: none;
+    }
+    .fab-badge.show { display: inline-block; }
+
+    /* SLIDE-OVER SIDEBAR */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 25, 13, 0.35);
+      backdrop-filter: blur(3px);
+      z-index: 210;
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .filter-drawer {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 100%;
+      max-width: 340px;
+      height: 100vh;
+      background: rgba(255, 251, 240, 0.95);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-left: 2px solid var(--gold);
+      z-index: 220;
+      transition: right 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -10px 0 36px rgba(127, 29, 29, 0.18);
+    }
+    .filter-drawer.open { right: 0; }
+
+    .drawer-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid rgba(217, 119, 6, 0.25);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(254, 243, 199, 0.5);
+    }
+    .drawer-header h3 { font-size: 17px; color: var(--maroon); }
+    .drawer-close {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(217, 119, 6, 0.35);
+      background: #fff;
+      color: var(--maroon);
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .drawer-section-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--saffron-deep);
+      font-weight: 700;
+      margin-bottom: -6px;
+    }
+    .filter-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .filter-group input, .filter-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid rgba(217, 119, 6, 0.35);
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text-main);
+      outline: none;
+    }
+    .filter-group input:focus, .filter-group select:focus {
+      border-color: var(--saffron);
+    }
+    .price-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+    .drawer-footer {
+      padding: 14px 20px;
+      border-top: 1px solid rgba(217, 119, 6, 0.25);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      background: rgba(254, 243, 199, 0.4);
+    }
+    .btn-glass-reset {
+      padding: 11px;
+      background: #fff;
+      border: 1.5px solid rgba(217, 119, 6, 0.4);
+      color: var(--maroon);
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-glass-apply {
+      padding: 11px;
+      background: linear-gradient(135deg, #f97316, #d97706);
+      border: none;
+      color: #fff;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* ITEM DETAIL MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 25, 13, 0.55);
+      backdrop-filter: blur(5px);
+      z-index: 250;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: rgba(255, 252, 245, 0.97);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid var(--gold);
+      width: 100%;
+      max-width: 540px;
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 20px;
+      position: relative;
+      box-shadow: 0 24px 50px rgba(59, 25, 13, 0.3);
+    }
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(127, 29, 29, 0.85);
+      color: #fff;
+      font-size: 20px;
+      cursor: pointer;
+      z-index: 10;
+    }
+    .modal-img-wrap {
+      width: 100%;
+      height: 260px;
+      background: #fff;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+      border-bottom: 1.5px solid rgba(217, 119, 6, 0.25);
+    }
+    .modal-img-wrap img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+    .zoom-hint {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(127, 29, 29, 0.85);
+      color: #fff;
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    .modal-content { padding: 18px; }
+    .detail-header { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 12px; }
+    .detail-note {
+      background: rgba(254, 243, 199, 0.78);
+      border: 1px solid rgba(217, 119, 6, 0.45);
+      color: var(--maroon);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+    .detail-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+    .detail-table th, .detail-table td {
+      border: 1px solid rgba(217, 119, 6, 0.25);
+      padding: 9px 10px;
+      text-align: left;
+    }
+    .detail-table th { background: rgba(254, 243, 199, 0.7); color: var(--maroon); }
+    .sync-footer { font-size: 11px; color: var(--text-muted); margin-top: 12px; text-align: right; }
+
+    /* FULLSCREEN IMAGE ZOOM */
+    #zoomOverlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 10, 5, 0.94);
+      z-index: 300;
+      flex-direction: column;
+    }
+    #zoomOverlay.open { display: flex; }
+    .zoom-toolbar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 12px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+    .zoom-toolbar button {
+      padding: 8px 14px;
+      border: none;
+      border-radius: 8px;
+      background: #fffbeb;
+      color: var(--maroon);
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .zoom-stage {
+      flex: 1;
+      overflow: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    #zoomImg {
+      max-width: 95%;
+      max-height: 82vh;
+      transition: transform 0.2s ease;
+    }
+
+    /* TABLET & MOBILE RESPONSIVE */
+    @media (max-width: 768px) {
+      .bg-layer {
+        background-size: cover;
+        background-position: center top;
+      }
+      #loginView {
+        padding: 18px 18px 13vh 18px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .topbar { padding: 10px 12px; }
+      .cust-info { max-width: 52%; }
+      .cust-info h3 { font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .balance-val { font-size: 14px; }
+      .container { padding: 10px; }
+
+      .items-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      .card-img-wrap { height: 130px; }
+      .card-body { padding: 9px; gap: 5px; }
+      .item-title { font-size: 13.5px; }
+      .sp-price { font-size: 14px; }
+      .total-stock-box { font-size: 11px; padding: 4px 7px; }
+      .mc-row { font-size: 10.5px; padding: 3px 6px; }
+
+      .modal-overlay { align-items: flex-end; padding: 0; }
+      .modal-box { border-radius: 22px 22px 0 0; max-height: 88vh; }
+      .modal-img-wrap { height: 220px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND -->
+  <div class="bg-layer"></div>
+  <div class="bg-overlay"></div>
+
+  <!-- AUTO-LOGIN LOADER -->
+  <div id="autoLoginLoader">
+    <div class="loader-box" data-i18n="loadingStock">Loading Stock Data...</div>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div id="loginView">
+    <div class="login-card">
+      <div class="shyam-mantra">|| जय श्री श्याम ||</div>
+      <h2>Bhawani Card</h2>
+      <p data-i18n="loginSub">Enter your registered Mobile Number</p>
+      <input type="tel" id="mobileInput" placeholder="Mobile Number" inputmode="numeric" autocomplete="tel" />
+      <button class="btn-primary" id="loginBtn" onclick="doLogin()" data-i18n="loginBtn">Login</button>
+      <div class="error-msg" id="loginError"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboardView">
+    <div class="topbar">
+      <div class="cust-info">
+        <h3 id="custName">-</h3>
+        <span id="custMobile">-</span>
+      </div>
+      <div class="topbar-right">
+        <div class="balance-box">
+          <span class="balance-label" data-i18n="balance">Balance</span>
+          <span class="balance-val" id="custBalance">₹0</span>
+        </div>
+        <button class="btn-logout" onclick="logout()" data-i18n="logout">Logout</button>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="search-pill-wrap">
+        <div class="search-pill">
+          <input type="text" id="searchInput" placeholder="Search Item, Code, Note..." oninput="applyFilters()" />
+        </div>
+      </div>
+
+      <div class="result-bar">
+        <span id="itemCountText">Showing 0 items</span>
+        <span id="activeLangBadge">EN</span>
+      </div>
+
+      <div class="items-grid" id="itemsGrid"></div>
+    </div>
+
+    <!-- FLOATING FILTER & FONT BUTTON -->
+    <button class="fab-filter" onclick="openDrawer()">
+      <span>&#9776;</span>
+      <span data-i18n="filtersBtn">Filters & Font</span>
+      <span class="fab-badge" id="fabBadge">0</span>
+    </button>
+  </div>
+
+  <!-- SLIDE-OVER LIGHT GLASS SIDEBAR -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="filter-drawer" id="filterDrawer">
+    <div class="drawer-header">
+      <h3 data-i18n="filtersTitle">Filters & Display</h3>
+      <button class="drawer-close" onclick="closeDrawer()">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-section-title" data-i18n="secDisplay">Language & Font</div>
+
+      <div class="filter-group">
+        <label data-i18n="lblLang">Language (Details & Labels)</label>
+        <select id="langSelect" onchange="changeLanguage(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिंदी (Hindi)</option>
+          <option value="rj">राजस्थानी (Rajasthani)</option>
+          <option value="gu">ગુજરાતી (Gujarati)</option>
+          <option value="mr">मराठी (Marathi)</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label data-i18n="lblFont">Font Style</label>
+        <select id="fontSelect" onchange="changeFont(this.value)">
+          <option value="'Poppins', 'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif">Modern Clean (Poppins)</option>
+          <option value="'Noto Sans Devanagari', 'Noto Sans Gujarati', sans-serif">Standard Indic (Noto Sans)</option>
+          <option value="'Mukta', sans-serif">Soft Rounded (Mukta)</option>
+          <option value="'Tiro Devanagari Hindi', serif">Classic Serif (Tiro)</option>
+          <option value="'Kalam', cursive">Handwritten (Kalam)</option>
+        </select>
+      </div>
+
+      <div class="drawer-section-title" style="margin-top:6px;" data-i18n="secStock">Stock & Price Filters</div>
+
+      <div class="filter-group">
+        <label data-i18n="lblMC">Material Centre</label>
+        <select id="mcFilter" onchange="applyFilters()">
+          <option value="ALL">All Allowed MCs</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label data-i18n="lblStockStatus">Stock Status</label>
+        <select id="stockFilter" onchange="applyFilters()">
+          <option value="ALL" data-i18n="optAll">All Items</option>
+          <option value="IN_STOCK" data-i18n="optInStock">Available Stock (&gt; 0)</option>
+          <option value="OUT_OF_STOCK" data-i18n="optOutStock">Out of Stock (0)</option>
+        </select>
+      </div>
+
+      <div class="price-pair">
+        <div class="filter-group">
+          <label data-i18n="lblMinPrice">Min Price (₹)</label>
+          <input type="number" id="minPrice" placeholder="0" inputmode="numeric" oninput="applyFilters()" />
+        </div>
+        <div class="filter-group">
+          <label data-i18n="lblMaxPrice">Max Price (₹)</label>
+          <input type="number" id="maxPrice" placeholder="Any" inputmode="numeric" oninput="applyFilters()" />
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label data-i18n="lblSort">Sort By</label>
+        <select id="sortFilter" onchange="applyFilters()">
+          <option value="NAME_ASC" data-i18n="sortName">Name (A-Z)</option>
+          <option value="PRICE_ASC" data-i18n="sortPriceLow">Price: Low to High</option>
+          <option value="PRICE_DESC" data-i18n="sortPriceHigh">Price: High to Low</option>
+          <option value="STOCK_DESC" data-i18n="sortStockHigh">Stock: High to Low</option>
+          <option value="STOCK_ASC" data-i18n="sortStockLow">Stock: Low to High</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="btn-glass-reset" onclick="resetFilters()" data-i18n="btnReset">Reset</button>
+      <button class="btn-glass-apply" onclick="closeDrawer()" data-i18n="btnDone">Apply</button>
+    </div>
+  </aside>
+
+  <!-- ITEM DETAIL MODAL -->
+  <div class="modal-overlay" id="detailModal" onclick="closeModalOnBackdrop(event)">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeDetailModal()">&times;</button>
+      <div class="modal-img-wrap" id="modalImgWrap" onclick="openZoom()">
+        <span class="no-img">No Image Available</span>
+      </div>
+      <div class="modal-content">
+        <div class="detail-header">
+          <div>
+            <h2 id="mItemName" class="item-title" style="font-size:20px;">-</h2>
+            <span id="mItemCode" style="font-size:12px; color:var(--text-muted);">Code: -</span>
+          </div>
+          <div style="text-align:right; flex-shrink:0;">
+            <div id="mSP" style="font-size:20px; font-weight:700; color:var(--saffron-deep);">₹0</div>
+            <div id="mMRP" style="font-size:12px; color:#9a6b49; text-decoration:line-through;"></div>
+          </div>
+        </div>
+
+        <div id="mNoteBox" class="detail-note" style="display:none;"></div>
+        <div id="mTotalStock" class="total-stock-box" style="margin-bottom:10px; font-size:13px; padding:8px 12px;"></div>
+
+        <table class="detail-table">
+          <thead>
+            <tr>
+              <th data-i18n="thMC">Material Centre</th>
+              <th data-i18n="thCode">Code</th>
+              <th style="text-align:right;" data-i18n="thStock">Stock</th>
+            </tr>
+          </thead>
+          <tbody id="mMcTableBody"></tbody>
+        </table>
+
+        <div class="sync-footer" id="mSyncTime"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN IMAGE ZOOM -->
+  <div id="zoomOverlay">
+    <div class="zoom-toolbar">
+      <button onclick="changeZoom(-0.35)">- Out</button>
+      <button onclick="resetZoom()">100%</button>
+      <button onclick="changeZoom(0.35)">+ In</button>
+      <button style="background:#dc2626; color:#fff;" onclick="closeZoom()">Close &times;</button>
+    </div>
+    <div class="zoom-stage" onclick="if(event.target===this) closeZoom()">
+      <img id="zoomImg" src="" referrerpolicy="no-referrer" alt="Zoomed Item" />
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // YAHAN APNA GOOGLE APPS SCRIPT WEB APP URL PASTE KAREIN
+    // ==========================================
+    const SCRIPT_URL = "YOUR_APPS_SCRIPT_WEB_APP_URL_HERE";
+    // ==========================================
+
+    const STORAGE_KEY = 'bhawani_card_mobile';
+    const LANG_KEY = 'bhawani_card_lang';
+    const FONT_KEY = 'bhawani_card_font';
+
+    const I18N = {
+      en: {
+        badge: 'EN',
+        loadingStock: 'Loading Stock Data...',
+        loginSub: 'Enter your registered Mobile Number',
+        loginBtn: 'Login',
+        balance: 'Balance',
+        logout: 'Logout',
+        searchPh: 'Search Item, Code, Note...',
+        filtersBtn: 'Filters & Font',
+        filtersTitle: 'Filters & Display',
+        secDisplay: 'Language & Font',
+        lblLang: 'Language (Details & Labels)',
+        lblFont: 'Font Style',
+        secStock: 'Stock & Price Filters',
+        lblMC: 'Material Centre',
+        lblStockStatus: 'Stock Status',
+        optAll: 'All Items',
+        optInStock: 'Available Stock (> 0)',
+        optOutStock: 'Out of Stock (0)',
+        lblMinPrice: 'Min Price (₹)',
+        lblMaxPrice: 'Max Price (₹)',
+        lblSort: 'Sort By',
+        sortName: 'Name (A-Z)',
+        sortPriceLow: 'Price: Low to High',
+        sortPriceHigh: 'Price: High to Low',
+        sortStockHigh: 'Stock: High to Low',
+        sortStockLow: 'Stock: Low to High',
+        btnReset: 'Reset',
+        btnDone: 'Apply',
+        totalStock: 'Total Stock',
+        code: 'Code',
+        note: 'Note / Description',
+        thMC: 'Material Centre',
+        thCode: 'Code',
+        thStock: 'Stock',
+        showing: 'Showing',
+        itemsWord: 'item(s)',
+        noItems: 'No items available for selected filters.',
+        tapZoom: 'Tap to Zoom',
+        lastSynced: 'Last Synced'
+      },
+      hi: {
+        badge: 'हिंदी',
+        loadingStock: 'स्टॉक डेटा लोड हो रहा है...',
+        loginSub: 'अपना रजिस्टर्ड मोबाइल नंबर दर्ज करें',
+        loginBtn: 'लॉगिन करें',
+        balance: 'बैलेंस',
+        logout: 'लॉगआउट',
+        searchPh: 'आइटम, कोड या नोट खोजें...',
+        filtersBtn: 'फ़िल्टर और फ़ॉन्ट',
+        filtersTitle: 'फ़िल्टर और डिस्प्ले',
+        secDisplay: 'भाषा और फ़ॉन्ट',
+        lblLang: 'भाषा चुनें',
+        lblFont: 'फ़ॉन्ट स्टाइल',
+        secStock: 'स्टॉक और रेट फ़िल्टर',
+        lblMC: 'मटेरियल सेंटर (MC)',
+        lblStockStatus: 'स्टॉक स्थिति',
+        optAll: 'सभी आइटम',
+        optInStock: 'उपलब्ध स्टॉक (> 0)',
+        optOutStock: 'स्टॉक ख़त्म (0)',
+        lblMinPrice: 'न्यूनतम रेट (₹)',
+        lblMaxPrice: 'अधिकतम रेट (₹)',
+        lblSort: 'क्रमबद्ध करें',
+        sortName: 'नाम (A-Z)',
+        sortPriceLow: 'रेट: कम से ज़्यादा',
+        sortPriceHigh: 'रेट: ज़्यादा से कम',
+        sortStockHigh: 'स्टॉक: ज़्यादा से कम',
+        sortStockLow: 'स्टॉक: कम से ज़्यादा',
+        btnReset: 'रीसेट',
+        btnDone: 'लागू करें',
+        totalStock: 'कुल स्टॉक',
+        code: 'कोड',
+        note: 'विवरण / नोट',
+        thMC: 'मटेरियल सेंटर',
+        thCode: 'कोड',
+        thStock: 'स्टॉक',
+        showing: 'दिखा रहे हैं',
+        itemsWord: 'आइटम',
+        noItems: 'कोई आइटम उपलब्ध नहीं है।',
+        tapZoom: 'ज़ूम करने के लिए टैप करें',
+        lastSynced: 'आखिरी अपडेट'
+      },
+      rj: {
+        badge: 'राजस्थानी',
+        loadingStock: 'स्टॉक रो डेटा खुल रियो है...',
+        loginSub: 'आपरौ रजिस्टर्ड मोबाइल नंबर लिखो सा',
+        loginBtn: 'लॉगिन करो',
+        balance: 'बाकी बैलेंस',
+        logout: 'बाहर निकलो',
+        searchPh: 'आइटम, कोड या नोट ढूंढो...',
+        filtersBtn: 'फ़िल्टर अर फ़ॉन्ट',
+        filtersTitle: 'फ़िल्टर अर सेटिंग',
+        secDisplay: 'भाषा अर फ़ॉन्ट',
+        lblLang: 'भाषा चुनो',
+        lblFont: 'फ़ॉन्ट स्टाइल',
+        secStock: 'स्टॉक अर भाव फ़िल्टर',
+        lblMC: 'मटेरियल सेंटर (MC)',
+        lblStockStatus: 'स्टॉक री स्थिति',
+        optAll: 'सगळा आइटम',
+        optInStock: 'स्टॉक में है (> 0)',
+        optOutStock: 'स्टॉक नी है (0)',
+        lblMinPrice: 'कम सूं कम भाव (₹)',
+        lblMaxPrice: 'ज्यादा सूं ज्यादा भाव (₹)',
+        lblSort: 'जमावो',
+        sortName: 'नाम (A-Z)',
+        sortPriceLow: 'भाव: कम सूं ज्यादा',
+        sortPriceHigh: 'भाव: ज्यादा सूं कम',
+        sortStockHigh: 'स्टॉक: ज्यादा सूं कम',
+        sortStockLow: 'स्टॉक: कम सूं ज्यादा',
+        btnReset: 'रीसेट',
+        btnDone: 'ठीक है',
+        totalStock: 'कुल स्टॉक',
+        code: 'कोड',
+        note: 'खास बात / नोट',
+        thMC: 'मटेरियल सेंटर',
+        thCode: 'कोड',
+        thStock: 'स्टॉक',
+        showing: 'कुल',
+        itemsWord: 'आइटम',
+        noItems: 'कोई आइटम नी मिल्यो सा।',
+        tapZoom: 'बड़ो देखण ने टैप करो',
+        lastSynced: 'आखिरी अपडेट'
+      },
+      gu: {
+        badge: 'ગુજરાતી',
+        loadingStock: 'સ્ટોક ડેટા લોડ થઈ રહ્યો છે...',
+        loginSub: 'તમારો રજિસ્ટર્ડ મોબાઇલ નંબર નાખો',
+        loginBtn: 'લોગિન',
+        balance: 'બેલેન્સ',
+        logout: 'લોગઆઉટ',
+        searchPh: 'આઇટમ, કોડ કે નોંધ શોધો...',
+        filtersBtn: 'ફિલ્ટર અને ફોન્ટ',
+        filtersTitle: 'ફિલ્ટર અને ડિસ્પ્લે',
+        secDisplay: 'ભાષા અને ફોન્ટ',
+        lblLang: 'ભાષા પસંદ કરો',
+        lblFont: 'ફોન્ટ સ્ટાઇલ',
+        secStock: 'સ્ટોક અને ભાવ ફિલ્ટર',
+        lblMC: 'મટિરિયલ સેન્ટર (MC)',
+        lblStockStatus: 'સ્ટોક સ્થિતિ',
+        optAll: 'બધી આઇટમ',
+        optInStock: 'ઉપલબ્ધ સ્ટોક (> 0)',
+        optOutStock: 'સ્ટોક નથી (0)',
+        lblMinPrice: 'ઓછામાં ઓછો ભાવ (₹)',
+        lblMaxPrice: 'વધુમાં વધુ ભાવ (₹)',
+        lblSort: 'ક્રમમાં ગોઠવો',
+        sortName: 'નામ (A-Z)',
+        sortPriceLow: 'ભાવ: ઓછાથી વધુ',
+        sortPriceHigh: 'ભાવ: વધુથી ઓછા',
+        sortStockHigh: 'સ્ટોક: વધુથી ઓછા',
+        sortStockLow: 'સ્ટોક: ઓછાથી વધુ',
+        btnReset: 'રીસેટ',
+        btnDone: 'લાગુ કરો',
+        totalStock: 'કુલ સ્ટોક',
+        code: 'કોડ',
+        note: 'નોંધ / વિગત',
+        thMC: 'મટિરિયલ સેન્ટર',
+        thCode: 'કોડ',
+        thStock: 'સ્ટોક',
+        showing: 'કુલ',
+        itemsWord: 'આઇટમ',
+        noItems: 'કોઈ આઇટમ ઉપલબ્ધ નથી.',
+        tapZoom: 'ઝૂમ કરવા ટેપ કરો',
+        lastSynced: 'છેલ્લું અપડેટ'
+      },
+      mr: {
+        badge: 'मराठी',
+        loadingStock: 'स्टॉक डेटा लोड होत आहे...',
+        loginSub: 'तुमचा रजिस्टर्ड मोबाईल नंबर टाका',
+        loginBtn: 'लॉगिन',
+        balance: 'बॅलन्स',
+        logout: 'लॉगआउट',
+        searchPh: 'आयटम, कोड किंवा नोट शोधा...',
+        filtersBtn: 'फिल्टर आणि फॉन्ट',
+        filtersTitle: 'फिल्टर आणि डिस्प्ले',
+        secDisplay: 'भाषा आणि फॉन्ट',
+        lblLang: 'भाषा निवडा',
+        lblFont: 'फॉन्ट स्टाईल',
+        secStock: 'स्टॉक आणि दर फिल्टर',
+        lblMC: 'मटेरियल सेंटर (MC)',
+        lblStockStatus: 'स्टॉक स्थिती',
+        optAll: 'सर्व आयटम',
+        optInStock: 'उपलब्ध स्टॉक (> 0)',
+        optOutStock: 'स्टॉक संपला (0)',
+        lblMinPrice: 'किमान दर (₹)',
+        lblMaxPrice: 'कमाल दर (₹)',
+        lblSort: 'क्रमवारी',
+        sortName: 'नाव (A-Z)',
+        sortPriceLow: 'दर: कमी ते जास्त',
+        sortPriceHigh: 'दर: जास्त ते कमी',
+        sortStockHigh: 'स्टॉक: जास्त ते कमी',
+        sortStockLow: 'स्टॉक: कमी ते जास्त',
+        btnReset: 'रीसेट',
+        btnDone: 'लागू करा',
+        totalStock: 'एकूण स्टॉक',
+        code: 'कोड',
+        note: 'माहिती / नोट',
+        thMC: 'मटेरियल सेंटर',
+        thCode: 'कोड',
+        thStock: 'स्टॉक',
+        showing: 'एकूण',
+        itemsWord: 'आयटम',
+        noItems: 'कोणतेही आयटम उपलब्ध नाहीत.',
+        tapZoom: 'झूम करण्यासाठी टॅप करा',
+        lastSynced: 'शेवटचे अपडेट'
+      }
+    };
+
+    let currentLang = 'en';
+    let allItems = [];
+    let lastFilteredItems = [];
+    let currentCustomer = null;
+    let activeZoomImageId = '';
+    let zoomScale = 1;
+
+    function t(key) {
+      return (I18N[currentLang] && I18N[currentLang][key]) || I18N.en[key] || key;
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+      document.getElementById('searchInput').placeholder = t('searchPh');
+      document.getElementById('activeLangBadge').textContent = t('badge');
+      if (currentCustomer) applyFilters();
+    }
+
+    function changeLanguage(lang) {
+      currentLang = I18N[lang] ? lang : 'en';
+      try { localStorage.setItem(LANG_KEY, currentLang); } catch (e) {}
+      applyTranslations();
+    }
+
+    function changeFont(fontVal) {
+      document.documentElement.style.setProperty('--app-font', fontVal);
+      try { localStorage.setItem(FONT_KEY, fontVal); } catch (e) {}
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang && I18N[savedLang]) {
+          currentLang = savedLang;
+          document.getElementById('langSelect').value = savedLang;
+        }
+        const savedFont = localStorage.getItem(FONT_KEY);
+        if (savedFont) {
+          document.documentElement.style.setProperty('--app-font', savedFont);
+          document.getElementById('fontSelect').value = savedFont;
+        }
+      } catch (e) {}
+      applyTranslations();
+
+      let savedMobile = '';
+      try { savedMobile = localStorage.getItem(STORAGE_KEY) || ''; } catch (e) {}
+      if (savedMobile) {
+        document.getElementById('loginView').style.display = 'none';
+        document.getElementById('autoLoginLoader').style.display = 'flex';
+        performLogin(savedMobile, true);
+      }
+    });
+
+    document.getElementById('mobileInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') doLogin();
+    });
+
+    function openDrawer() {
+      document.getElementById('drawerBackdrop').classList.add('open');
+      document.getElementById('filterDrawer').classList.add('open');
+    }
+
+    function closeDrawer() {
+      document.getElementById('drawerBackdrop').classList.remove('open');
+      document.getElementById('filterDrawer').classList.remove('open');
+    }
+
+    function getPrimaryImgUrl(fileId, size) {
+      return `https://lh3.googleusercontent.com/d/${fileId}=w${size}`;
+    }
+
+    function getFallbackImgUrl(fileId, size) {
+      return `https://drive.google.com/thumbnail?id=${fileId}&sz=w${size}`;
+    }
+
+    function handleImgError(imgEl, fileId, size) {
+      if (!imgEl.dataset.triedFallback) {
+        imgEl.dataset.triedFallback = '1';
+        imgEl.src = getFallbackImgUrl(fileId, size);
+      } else {
+        imgEl.outerHTML = '<span class="no-img">No Image</span>';
+      }
+    }
+
+    function formatINR(num) {
+      return Number(num || 0).toLocaleString('en-IN');
+    }
+
+    function doLogin() {
+      const mobile = document.getElementById('mobileInput').value.trim();
+      const errEl = document.getElementById('loginError');
+      if (!mobile) {
+        errEl.textContent = 'Kripya Mobile Number dalein.';
+        return;
+      }
+      performLogin(mobile, false);
+    }
+
+    async function performLogin(mobile, isAutoLogin) {
+      const errEl = document.getElementById('loginError');
+      const btn = document.getElementById('loginBtn');
+
+      if (!isAutoLogin) {
+        errEl.textContent = '';
+        btn.disabled = true;
+        btn.textContent = '...';
+      }
+
+      try {
+        const url = `${SCRIPT_URL}?action=login&mobile=${encodeURIComponent(mobile)}`;
+        const response = await fetch(url, { method: 'GET', redirect: 'follow' });
+        const textData = await response.text();
+        const res = JSON.parse(textData);
+
+        document.getElementById('autoLoginLoader').style.display = 'none';
+        btn.disabled = false;
+        btn.textContent = t('loginBtn');
+
+        if (!res.success) {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+          document.getElementById('loginView').style.display = 'flex';
+          errEl.textContent = res.message || 'Login failed.';
+          return;
+        }
+
+        try { localStorage.setItem(STORAGE_KEY, mobile); } catch (e) {}
+        currentCustomer = res.customer;
+        allItems = res.items || [];
+        initDashboard();
+      } catch (err) {
+        document.getElementById('autoLoginLoader').style.display = 'none';
+        btn.disabled = false;
+        btn.textContent = t('loginBtn');
+        document.getElementById('loginView').style.display = 'flex';
+        errEl.textContent = 'Server connection error. SCRIPT_URL ya internet check karein.';
+      }
+    }
+
+    function initDashboard() {
+      document.getElementById('loginView').style.display = 'none';
+      document.getElementById('dashboardView').style.display = 'block';
+
+      document.getElementById('custName').textContent = currentCustomer.name;
+      document.getElementById('custMobile').textContent = currentCustomer.mobile;
+
+      const balEl = document.getElementById('custBalance');
+      const bal = currentCustomer.balance;
+      balEl.textContent = (bal < 0 ? '-₹' : '₹') + formatINR(Math.abs(bal));
+      balEl.className = 'balance-val' + (bal < 0 ? ' neg' : '');
+
+      const mcSelect = document.getElementById('mcFilter');
+      mcSelect.innerHTML = '<option value="ALL">All MCs (' + currentCustomer.allowedMCs.length + ')</option>';
+      currentCustomer.allowedMCs.forEach(mc => {
+        const opt = document.createElement('option');
+        opt.value = mc.toUpperCase();
+        opt.textContent = mc;
+        mcSelect.appendChild(opt);
+      });
+
+      resetFilters();
+    }
+
+    function logout() {
+      try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+      currentCustomer = null;
+      allItems = [];
+      lastFilteredItems = [];
+      closeDrawer();
+      document.getElementById('mobileInput').value = '';
+      document.getElementById('dashboardView').style.display = 'none';
+      document.getElementById('loginView').style.display = 'flex';
+    }
+
+    function resetFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('mcFilter').value = 'ALL';
+      document.getElementById('stockFilter').value = 'ALL';
+      document.getElementById('minPrice').value = '';
+      document.getElementById('maxPrice').value = '';
+      document.getElementById('sortFilter').value = 'NAME_ASC';
+      applyFilters();
+    }
+
+    function updateFilterBadge(mcSel, stockSel, minP, maxP, sortSel) {
+      let count = 0;
+      if (mcSel !== 'ALL') count++;
+      if (stockSel !== 'ALL') count++;
+      if (minP !== '') count++;
+      if (maxP !== '') count++;
+      if (sortSel !== 'NAME_ASC') count++;
+
+      const badge = document.getElementById('fabBadge');
+      badge.textContent = count;
+      badge.classList.toggle('show', count > 0);
+    }
+
+    function applyFilters() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const mcSel = document.getElementById('mcFilter').value;
+      const stockSel = document.getElementById('stockFilter').value;
+      const minP = document.getElementById('minPrice').value;
+      const maxP = document.getElementById('maxPrice').value;
+      const sortSel = document.getElementById('sortFilter').value;
+
+      updateFilterBadge(mcSel, stockSel, minP, maxP, sortSel);
+
+      let filtered = allItems.map(item => {
+        let displayMCs = item.mcStocks;
+        let displayTotal = item.totalStock;
+        if (mcSel !== 'ALL') {
+          displayMCs = item.mcStocks.filter(m => m.mcName.toUpperCase() === mcSel);
+          displayTotal = displayMCs.reduce((sum, m) => sum + m.stock, 0);
+        }
+        return { ...item, displayMCs, displayTotal };
+      });
+
+      filtered = filtered.filter(item => {
+        if (mcSel !== 'ALL' && item.displayMCs.length === 0) return false;
+
+        if (q) {
+          const hay = (item.itemName + ' ' + item.code + ' ' + item.note).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+
+        if (stockSel === 'IN_STOCK' && item.displayTotal <= 0) return false;
+        if (stockSel === 'OUT_OF_STOCK' && item.displayTotal > 0) return false;
+
+        if (minP !== '' && item.sp < Number(minP)) return false;
+        if (maxP !== '' && item.sp > Number(maxP)) return false;
+
+        return true;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortSel === 'NAME_ASC') return a.itemName.localeCompare(b.itemName, undefined, { numeric: true });
+        if (sortSel === 'PRICE_ASC') return a.sp - b.sp;
+        if (sortSel === 'PRICE_DESC') return b.sp - a.sp;
+        if (sortSel === 'STOCK_DESC') return b.displayTotal - a.displayTotal;
+        if (sortSel === 'STOCK_ASC') return a.displayTotal - b.displayTotal;
+        return 0;
+      });
+
+      lastFilteredItems = filtered;
+      renderGrid(filtered);
+    }
+
+    function renderGrid(items) {
+      const grid = document.getElementById('itemsGrid');
+      document.getElementById('itemCountText').textContent = `${t('showing')} ${items.length} ${t('itemsWord')}`;
+
+      if (items.length === 0) {
+        grid.innerHTML = `<div class="empty-state">${t('noItems')}</div>`;
+        return;
+      }
+
+      grid.innerHTML = items.map((item, idx) => {
+        const imgHtml = item.imageId
+          ? `<img src="${getPrimaryImgUrl(item.imageId, 400)}" referrerpolicy="no-referrer" loading="lazy" alt="${item.itemName}" onerror="handleImgError(this, '${item.imageId}', 400)">`
+          : `<span class="no-img">No Image</span>`;
+
+        const mrpHtml = (item.mrp > 0 && item.mrp > item.sp)
+          ? `<span class="mrp-price">₹${formatINR(item.mrp)}</span>` : '';
+
+        const mcRowsHtml = item.displayMCs.map(m => `
+          <div class="mc-row">
+            <span class="mc-name">${m.mcName}</span>
+            <span class="mc-qty">${formatINR(m.stock)}</span>
+          </div>
+        `).join('');
+
+        return `
+          <div class="item-card" onclick="openDetailModalByIndex(${idx})">
+            <div class="card-img-wrap">${imgHtml}</div>
+            <div class="card-body">
+              <div>
+                <div class="item-title">${item.itemName}</div>
+                <div class="item-code">${t('code')}: ${item.code}</div>
+              </div>
+              <div class="price-row">
+                <span class="sp-price">₹${formatINR(item.sp)}</span>
+                ${mrpHtml}
+              </div>
+              <div class="total-stock-box ${item.displayTotal <= 0 ? 'zero' : ''}">
+                <span>${t('totalStock')}</span>
+                <span>${formatINR(item.displayTotal)}</span>
+              </div>
+              <div class="mc-list">${mcRowsHtml}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openDetailModalByIndex(idx) {
+      const item = lastFilteredItems[idx];
+      if (!item) return;
+
+      const imgWrap = document.getElementById('modalImgWrap');
+      if (item.imageId) {
+        activeZoomImageId = item.imageId;
+        imgWrap.innerHTML = `
+          <img src="${getPrimaryImgUrl(item.imageId, 800)}" referrerpolicy="no-referrer" alt="${item.itemName}" onerror="handleImgError(this, '${item.imageId}', 800)">
+          <span class="zoom-hint">${t('tapZoom')}</span>
+        `;
+      } else {
+        activeZoomImageId = '';
+        imgWrap.innerHTML = '<span class="no-img">No Image Available</span>';
+      }
+
+      document.getElementById('mItemName').textContent = item.itemName;
+      document.getElementById('mItemCode').textContent = `${t('code')}: ${item.code}`;
+      document.getElementById('mSP').textContent = '₹' + formatINR(item.sp);
+      document.getElementById('mMRP').textContent = (item.mrp > 0) ? 'MRP: ₹' + formatINR(item.mrp) : '';
+
+      const noteBox = document.getElementById('mNoteBox');
+      if (item.note) {
+        noteBox.style.display = 'block';
+        noteBox.innerHTML = `<strong>${t('note')}:</strong> ${item.note}`;
+      } else {
+        noteBox.style.display = 'none';
+      }
+
+      const totEl = document.getElementById('mTotalStock');
+      totEl.className = 'total-stock-box' + (item.displayTotal <= 0 ? ' zero' : '');
+      totEl.innerHTML = `<span>${t('totalStock')}</span><span>${formatINR(item.displayTotal)}</span>`;
+
+      const tbody = document.getElementById('mMcTableBody');
+      tbody.innerHTML = item.displayMCs.map(m => `
+        <tr>
+          <td>${m.mcName}</td>
+          <td>${m.mcCode}</td>
+          <td style="text-align:right; font-weight:700;">${formatINR(m.stock)}</td>
+        </tr>
+      `).join('');
+
+      document.getElementById('mSyncTime').textContent = item.syncTime ? `${t('lastSynced')}: ${item.syncTime}` : '';
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    function closeModalOnBackdrop(e) {
+      if (e.target.id === 'detailModal') closeDetailModal();
+    }
+
+    function openZoom() {
+      if (!activeZoomImageId) return;
+      zoomScale = 1;
+      const img = document.getElementById('zoomImg');
+      delete img.dataset.triedFallback;
+      img.onerror = function() {
+        if (!img.dataset.triedFallback) {
+          img.dataset.triedFallback = '1';
+          img.src = getFallbackImgUrl(activeZoomImageId, 1600);
+        }
+      };
+      img.src = getPrimaryImgUrl(activeZoomImageId, 1600);
+      img.style.transform = 'scale(1)';
+      document.getElementById('zoomOverlay').classList.add('open');
+    }
+
+    function changeZoom(delta) {
+      zoomScale = Math.min(Math.max(0.5, zoomScale + delta), 4);
+      document.getElementById('zoomImg').style.transform = `scale(${zoomScale})`;
+    }
+
+    function resetZoom() {
+      zoomScale = 1;
+      document.getElementById('zoomImg').style.transform = 'scale(1)';
+    }
+
+    function closeZoom() {
+      document.getElementById('zoomOverlay').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
